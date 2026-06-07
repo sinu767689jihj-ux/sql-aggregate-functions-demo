@@ -1,0 +1,29 @@
+CREATE TABLE product
+( 
+  pid number(3) primary key,
+  pname varchar2(20) not null,
+  category varchar2(30) ,
+  price number(5) check(price>0),
+  quantity number(2) check(quantity>0),
+  mfg_date date
+);
+INSERT INTO product values(101,'laptop','electronics',55000,10,TO_DATE('12-01-2025','dd-mm-yyyy'));
+INSERT INTO product values(102,'mobiles','electronics',25000,25,TO_DATE('20-02-2025','dd-mm-yyyy'));
+INSERT INTO product values(103,'keyboard','Accessories',1200,50,TO_DATE('15-03-2025','dd-mm-yyyy'));
+INSERT INTO product values(104,'mouse','Accessories',800,60,TO_DATE('10-04-2025','dd-mm-yyyy'));
+INSERT INTO product values(105,'Printer','electronics',15000,8,TO_DATE('05-05-2025','dd-mm-yyyy'));
+select count(*) from product;
+select sum(price) from product;
+select sum(quantity) from product;
+select avg(price) from product;
+select avg(quantity) from product;
+select min(quantity) from product;
+select min(price) from product;
+select max(quantity) from product;
+select max(price) from product;
+select stddev(price) from product;
+select stddev(quantity) from product;
+select variance(price) from product;
+select variance(quantity) from product;
+select category,count(price),sum(price),avg(price),min(price),max(price) from product group by category;
+ 
